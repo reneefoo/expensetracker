@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Daymark</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#F6F1E9;--card:#fff;--fg:#1F4D3A;--sage:#DDE6D8;--co:#E8735A;--tx:#1E2B24;--mu:#55645A;--bd:#DDD4C3;--acc:#1F4D3A;--bad:#B3361F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A16;--card:#1D2620;--fg:#2F6B50;--sage:#26332B;--tx:#EDE9DF;--mu:#A9B6AC;--bd:#2E3B33;--acc:#9BD3B3;--bad:#FF9C8A}}
+:root[data-theme="dark"]{--bg:#141A16;--card:#1D2620;--fg:#2F6B50;--sage:#26332B;--tx:#EDE9DF;--mu:#A9B6AC;--bd:#2E3B33;--acc:#9BD3B3;--bad:#FF9C8A}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+h1{font-size:26px;margin:0}h2{font-size:16px;margin:0 0 10px}
+.app{display:flex;min-height:100vh}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;min-height:46px;border:0;background:none;border-radius:10px;color:var(--mu);font-size:12px;font-weight:600;cursor:pointer}
+nav button[aria-current=page]{background:var(--sage);color:var(--acc);font-weight:700}
+.brand{display:none}
+main{flex:1;max-width:960px;margin:0 auto;padding:20px 16px 110px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.sub{color:var(--mu);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+.hero{background:var(--fg);color:#fff;border-radius:20px;padding:20px;margin-bottom:14px;border:0}
+.hero .big{font-size:40px;font-weight:700;line-height:1.1;margin:4px 0 14px}
+.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.22);overflow:hidden}.bar i{display:block;height:100%;background:var(--co);border-radius:5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pair div{border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.12)}.pair .pend{background:none;border:1.5px dashed #DDE6D8}
+.pair small{display:block;font-size:12px;opacity:.9}.pair b{font-size:17px}
+.note{font-size:12px;opacity:.9;margin-top:12px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.tiles .card{margin:0}.tiles b{font-size:20px;display:block}.tiles small{color:var(--mu)}
+.cat{margin-bottom:11px}.cat div{display:flex;justify-content:space-between;font-size:14px;text-transform:capitalize}.cat span{display:block;height:6px;border-radius:3px;background:var(--sage);margin-top:5px}.cat span i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--bd);background:none;text-align:left;cursor:pointer}
+.row:last-child{border-bottom:0}.row small{display:block;color:var(--mu);font-size:12px;text-transform:capitalize}.row b{white-space:nowrap}
+.tag{display:inline-block;font-size:11px;border-radius:8px;padding:1px 7px;background:var(--sage);color:var(--acc);margin-left:6px;font-weight:600}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--fg);background:var(--card);color:var(--acc);font-weight:700;cursor:pointer}
+.btn.p{background:var(--fg);color:#fff}.btn.d{border-color:var(--bad);color:var(--bad)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+label{display:block;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:12px}
+input:not([type=checkbox]):not([type=file]),select,textarea{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--tx)}.chk input{width:20px;height:20px;margin:0}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-bottom:8px;font-weight:600}
+#rcp img{width:80px;height:80px;object-fit:cover;border-radius:12px;display:block}
+.rc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.warn{background:#FFF1D6;color:#5A3B00;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+.empty{color:var(--mu);padding:14px 0}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.on{opacity:1}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:30;padding:20px}#modal.on{display:flex}
+#modal div{background:var(--card);border-radius:16px;padding:20px;max-width:380px;width:100%}
+.foot{color:var(--mu);font-size:12px;margin-top:8px}
+@media(min-width:820px){
+nav{top:0;right:auto;bottom:0;width:210px;flex-direction:column;border-top:0;border-right:1px solid var(--bd);padding:20px 12px;gap:4px}
+nav button{text-align:left;padding:0 14px;font-size:14px;flex:none}
+.brand{display:block;font-size:22px;font-weight:700;color:var(--acc);padding:0 14px 16px}
+main{margin-left:210px;max-width:none;padding:28px 32px 40px}.app{display:block}
+.inner{max-width:900px;margin:0 auto}.grid{grid-template-columns:1fr 1fr}#toast{bottom:28px}}
+</style></head><body>
+<div class="app"><nav id="nav" aria-label="Main"><div class="brand">Daymark</div></nav><main><div class="inner" id="v"></div></main></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal"><div role="dialog" aria-modal="true"><p id="mt" style="margin:0 0 16px"></p><div class="btns"><button class="btn p" data-act="m-ok">Confirm</button><button class="btn" data-act="m-no">Cancel</button></div></div></div>
+<script>
+const KEY='daymark-v1',CATS=['dining','groceries','transport','bills','shopping','health','home','other'];
+const TABS=[['home','Home'],['activity','Activity'],['add','Add'],['card','Card goal'],['income','Income']];
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const money=n=>'S$'+Number(n).toLocaleString('en-SG',{minimumFractionDigits:2,maximumFractionDigits:2});
+const uid=()=>Math.random().toString(36).slice(2,9),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const fd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-SG',{day:'numeric',month:'short',year:'numeric'})};
+let S,view='home',editE=null,editI=null,fT='all',fC='all',rcpt=null,stOK=true,tt,onOk=null;
+function sample(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),D=o=>iso(new Date(y,m,Math.max(1,t.getDate()-o)));
+const e=(o,tm,a,c,mr,pm,st,el)=>({id:uid(),date:D(o),time:tm,amount:a,category:c,merchant:mr,payment:pm,status:st||'confirmed',eligible:el!==false,receipt:null});
+return{expenses:[e(0,'08:42',8.5,'dining','Sample Cafe','Sample Card'),e(0,'12:15',14.8,'dining','Lunch Spot','Sample Card'),e(1,'19:10',54.2,'groceries','Sample Mart','Sample Card'),e(1,'09:05',2.4,'transport','Bus fare','Cash'),e(2,'21:30',180,'shopping','Sample Store','Sample Card'),e(3,'10:00',96.5,'shopping','Online order (awaiting posting)','Sample Card','pending'),e(4,'18:20',72.9,'groceries','Sample Mart','Sample Card'),e(5,'13:00',420,'bills','Utilities','Sample Card','confirmed',false),e(6,'11:45',65,'health','Clinic','Sample Card'),e(8,'17:30',38,'transport','Ride','Sample Card'),e(10,'20:00',120,'home','Home goods','Sample Card'),e(12,'12:30',45,'dining','Dinner','Sample Card'),e(14,'15:10',60,'shopping','Returned item','Sample Card','refunded'),e(16,'09:40',210,'groceries','Weekly shop','Sample Card')],
+income:[{id:uid(),amount:5200,date:D(1),source:'Monthly salary',note:'Sample employer'},{id:uid(),amount:300,date:D(15),source:'Freelance',note:''}],
+goal:{label:'Sample Card',required:1500,start:iso(new Date(y,m,1)),end:iso(new Date(y,m+1,0))}}}
+function load(){try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){stOK=false}
+try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);return}}catch(e){}S=sample()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){stOK=false}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function ask(msg,fn){$('#mt').textContent=msg;onOk=fn;$('#modal').classList.add('on');$('#modal .p').focus()}
+const mk=d=>d.slice(0,7),curM=()=>mk(iso(new Date()));
+function calc(){const g=S.goal,t=iso(new Date());let c=0,p=0;S.expenses.forEach(e=>{if(!e.eligible||e.date<g.start||e.date>g.end)return;if(e.status==='confirmed')c+=e.amount;else if(e.status==='pending')p+=e.amount});
+const rem=Math.max(0,g.required-c),pct=Math.min(100,g.required>0?c/g.required*100:0),days=Math.round((new Date(g.end+'T00:00')-new Date(t+'T00:00'))/864e5);
+return{c,p,rem,pct,days,dl:days<0?'Period ended':days===0?'Last day':days+' day'+(days===1?'':'s')+' left'}}
+function goalCard(){const k=calc();return`<section class="hero" aria-label="Card progress"><div style="font-size:13px;opacity:.9">Remaining toward ${esc(S.goal.label)}</div><div class="big">${money(k.rem)}</div><div class="bar" role="progressbar" aria-valuenow="${Math.round(k.pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${k.pct}%"></i></div><div class="pair"><div><small>Confirmed eligible</small><b>${money(k.c)}</b></div><div class="pend"><small>Pending (not counted)</small><b>${money(k.p)}</b></div></div><div class="note">${Math.round(k.pct)}% recorded of ${money(S.goal.required)} &middot; ${k.dl}. Issuer terms decide actual eligibility.</div></section>`}
+function txRow(x){const ex=x.kind==='e';return`<button class="row" data-act="${ex?'edE':'edI'}" data-id="${x.id}"><span><b style="white-space:normal">${esc(ex?x.merchant:x.source)}</b>${ex&&x.status!=='confirmed'?`<span class="tag">${x.status}</span>`:''}${ex&&!x.eligible?'<span class="tag">excluded</span>':''}<small>${ex?x.category:'income'} &middot; ${fd(x.date)}${x.time?', '+x.time:''}</small></span><b>${ex?'':'+'}${money(x.amount)}</b></button>`}
+function all(){return[...S.expenses.map(e=>({...e,kind:'e'})),...S.income.map(i=>({...i,kind:'i'}))].sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||'')))}
+function head(t,s,extra){return`<div class="top"><div><div class="sub">${s}</div><h1>${t}</h1></div><div class="btns">${extra||''}</div></div>`+(stOK?'':'<div class="warn">Browser storage is unavailable, so changes may only last for this session.</div>')}
+const tools='<button class="btn" data-act="backup">Backup JSON</button><button class="btn d" data-act="reset">Reset sample data</button>';
+function vHome(){const m=curM(),ex=S.expenses.filter(e=>mk(e.date)===m&&e.status!=='refunded'),tot=ex.reduce((a,e)=>a+e.amount,0),sal=S.income.filter(i=>mk(i.date)===m).reduce((a,i)=>a+i.amount,0);
+const by={};ex.forEach(e=>by[e.category]=(by[e.category]||0)+e.amount);const mx=Math.max(1,...Object.values(by));
+const cats=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="cat"><div><span style="display:inline;height:auto;background:none;margin:0">${c}</span><b>${money(v)}</b></div><span><i style="width:${v/mx*100}%"></i></span></div>`).join('')||'<div class="empty">No expenses this month.</div>';
+return head('Overview',new Date().toLocaleDateString('en-SG',{month:'long',year:'numeric'}),tools)+goalCard()+`<div class="tiles"><div class="card"><small>Expenses this month</small><b>${money(tot)}</b></div><div class="card"><small>Salary this month</small><b>${money(sal)}</b></div></div><div class="grid"><div class="card"><h2>Spending by category</h2>${cats}<div class="foot">Refunded expenses are left out.</div></div><div class="card"><h2>Recent transactions</h2>${all().slice(0,5).map(txRow).join('')}<div class="btns" style="margin-top:12px"><button class="btn" data-act="go" data-v="activity">View all</button><button class="btn p" data-act="go" data-v="add">Add expense</button></div></div></div><div class="foot">Records stay in this browser on this device. Export a backup to keep a copy elsewhere.</div>`}
+function vAct(){let l=all().filter(x=>fT==='all'||(fT==='expense'?x.kind==='e':x.kind==='i'));if(fC!=='all')l=l.filter(x=>x.kind==='e'&&x.category===fC);
+const m=curM(),by={};S.expenses.filter(e=>mk(e.date)===m&&e.status!=='refunded').forEach(e=>by[e.category]=(by[e.category]||0)+e.amount);
+return head('Activity','All records')+`<div class="card"><div class="two"><label>Record type<select data-chg="fT">${[['all','All'],['expense','Expenses'],['income','Income']].map(([v,t])=>`<option value="${v}"${fT===v?' selected':''}>${t}</option>`).join('')}</select></label><label>Category<select data-chg="fC"><option value="all">All categories</option>${CATS.map(c=>`<option value="${c}"${fC===c?' selected':''}>${cap(c)}</option>`).join('')}</select></label></div><div class="btns"><button class="btn" data-act="clearf">Clear filters</button></div></div><div class="card">${l.map(txRow).join('')||'<div class="empty">No records match these filters.</div>'}</div><div class="card"><h2>Category totals this month</h2>${Object.entries(by).map(([c,v])=>`<div class="row" style="cursor:default"><span style="text-transform:capitalize">${c}</span><b>${money(v)}</b></div>`).join('')||'<div class="empty">None yet.</div>'}</div>`}
+function vAdd(){const e=editE?S.expenses.find(x=>x.id===editE):null,n=new Date(),d=e||{amount:'',category:'dining',merchant:'',date:iso(n),time:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),payment:'',status:'confirmed',eligible:true};
+const sel=(a,cur)=>a.map(c=>`<option value="${c}"${cur===c?' selected':''}>${cap(c)}</option>`).join('');
+return head(e?'Edit expense':'Add expense','Manual entry')+`<form class="card" data-form="exp" novalidate><label>Amount (SGD)<input name="amount" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(d.amount)}"></label><label>Category<select name="category">${sel(CATS,d.category)}</select></label><label>Merchant or description<input name="merchant" value="${esc(d.merchant)}"></label><div class="two"><label>Date<input name="date" type="date" value="${d.date}"></label><label>Time<input name="time" type="time" value="${d.time||''}"></label></div><label>Payment method (optional)<input name="payment" value="${esc(d.payment)}"></label><div class="rc"><div id="rcp">${rcptHtml()}</div><label style="margin:0">Receipt photo (reference only)<input type="file" accept="image/*" data-chg="rcpt" style="margin-top:6px"></label><button class="btn" type="button" data-act="rmrc">Remove photo</button></div><div class="two"><label>Status<select name="status">${sel(['confirmed','pending','refunded'],d.status)}</select></label><div style="align-self:end;margin-bottom:12px" class="chk"><input id="el" name="eligible" type="checkbox"${d.eligible?' checked':''}><label for="el" style="margin:0;color:inherit;font-size:14px;font-weight:500">Counts toward card threshold</label></div></div><div class="err" id="err" role="alert"></div><div class="btns"><button class="btn p" type="submit">Save expense</button><button class="btn" type="button" data-act="cancel">Cancel</button>${e?'<button class="btn d" type="button" data-act="delE">Delete</button>':''}</div></form>`}
+const rcptHtml=()=>rcpt?`<img src="${rcpt}" alt="Receipt preview">`:'<div style="width:80px;height:80px;border-radius:12px;border:1px dashed var(--bd);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mu)">No photo</div>';
+function vCard(){const g=S.goal;return head('Card goal','Minimum spend')+goalCard()+`<form class="card" data-form="goal" novalidate><h2>Threshold settings</h2><div class="two"><label>Card label<input name="label" value="${esc(g.label)}"></label><label>Required spend (SGD)<input name="required" type="number" step="0.01" min="0" value="${g.required}"></label></div><div class="two"><label>Start date<input name="start" type="date" value="${g.start}"></label><label>End date<input name="end" type="date" value="${g.end}"></label></div><div class="err" id="err" role="alert"></div><div class="btns"><button class="btn p" type="submit">Save goal</button></div><div class="foot">Only confirmed, eligible expenses inside this period count. Pending, refunded and excluded ones do not. You enter the terms yourself; your issuer decides actual eligibility.</div></form>`}
+function vInc(){const i=editI?S.income.find(x=>x.id===editI):null,d=i||{amount:'',date:iso(new Date()),source:'',note:''};
+return head('Income','Salary records')+`<form class="card" data-form="inc" novalidate><h2>${i?'Edit salary entry':'Add salary'}</h2><div class="two"><label>Amount (SGD)<input name="amount" type="number" step="0.01" min="0" value="${esc(d.amount)}"></label><label>Date received<input name="date" type="date" value="${d.date}"></label></div><label>Source label<input name="source" value="${esc(d.source)}"></label><label>Note (optional)<input name="note" value="${esc(d.note)}"></label><div class="err" id="err" role="alert"></div><div class="btns"><button class="btn p" type="submit">${i?'Update entry':'Save salary'}</button>${i?'<button class="btn" type="button" data-act="cancel">Cancel edit</button><button class="btn d" type="button" data-act="delI">Delete</button>':''}</div></form><div class="card"><h2>Salary entries</h2>${S.income.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>txRow({...x,kind:'i'})).join('')||'<div class="empty">No salary recorded.</div>'}<div class="foot">Salary is kept separate from expense and card-threshold totals.</div></div>`}
+function render(){$('#nav').innerHTML='<div class="brand">Daymark</div>'+TABS.map(([v,t])=>`<button data-act="go" data-v="${v}"${v===view?' aria-current="page"':''}>${t}</button>`).join('');
+$('#v').innerHTML={home:vHome,activity:vAct,add:vAdd,card:vCard,income:vInc}[view]();window.scrollTo(0,0)}
+function go(v){view=v;if(v!=='add'){editE=null;rcpt=null}if(v!=='income')editI=null;render()}
+function bad(m){const e=$('#err');if(e)e.textContent=m;toast(m)}
+async function backup(){try{const dl=await claude.use('downloads');if(!dl){toast('Backup download isn’t available in this view');return}
+await dl.save({filename:'daymark-backup-'+iso(new Date())+'.json',data:new Blob([JSON.stringify(S,null,2)],{type:'application/json'})});toast('Backup saved')}catch(e){toast('Backup was cancelled or failed')}}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+if(a==='go')go(b.dataset.v);
+else if(a==='edE'){editE=id;rcpt=S.expenses.find(x=>x.id===id).receipt;view='add';render()}
+else if(a==='edI'){editI=id;view='income';render()}
+else if(a==='cancel')go(view==='add'?'activity':'income');
+else if(a==='clearf'){fT='all';fC='all';render()}
+else if(a==='rmrc'){rcpt=null;$('#rcp').innerHTML=rcptHtml()}
+else if(a==='delE')ask('Delete this expense?',()=>{S.expenses=S.expenses.filter(x=>x.id!==editE);save();toast('Expense deleted');go('activity')});
+else if(a==='delI')ask('Delete this salary entry?',()=>{S.income=S.income.filter(x=>x.id!==editI);save();toast('Salary entry deleted');go('income')});
+else if(a==='reset')ask('Replace all your records with the sample data? This cannot be undone.',()=>{S=sample();save();toast('Sample data restored');go('home')});
+else if(a==='backup')backup();
+else if(a==='m-ok'){$('#modal').classList.remove('on');const f=onOk;onOk=null;if(f)f()}
+else if(a==='m-no'){$('#modal').classList.remove('on');onOk=null}});
+document.addEventListener('change',ev=>{const t=ev.target,k=t.dataset.chg;if(!k)return;
+if(k==='fT'){fT=t.value;render()}else if(k==='fC'){fC=t.value;render()}
+else if(k==='rcpt'&&t.files[0]){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);rcpt=c.toDataURL('image/jpeg',.7);$('#rcp').innerHTML=rcptHtml();toast('Photo attached')};im.onerror=()=>toast('That file couldn’t be read as an image');im.src=r.result};r.readAsDataURL(t.files[0])}});
+document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,k=f.dataset.form,v=Object.fromEntries(new FormData(f));
+if(k==='exp'){const a=parseFloat(v.amount);if(!(a>0))return bad('Enter an amount greater than zero.');if(!v.merchant.trim())return bad('Enter a merchant or description.');if(!v.date)return bad('Choose a purchase date.');
+const o={amount:Math.round(a*100)/100,category:v.category,merchant:v.merchant.trim(),date:v.date,time:v.time||'',payment:v.payment.trim(),status:v.status,eligible:!!v.eligible,receipt:rcpt};
+if(editE)Object.assign(S.expenses.find(x=>x.id===editE),o);else S.expenses.push({id:uid(),...o});save();toast('Expense saved');go('activity')}
+else if(k==='goal'){const r=parseFloat(v.required);if(!v.label.trim())return bad('Enter a card label.');if(!(r>0))return bad('Required spend must be greater than zero.');if(!v.start||!v.end)return bad('Choose a start and end date.');if(v.end<v.start)return bad('The end date must be on or after the start date.');
+S.goal={label:v.label.trim(),required:r,start:v.start,end:v.end};save();toast('Card goal saved');render()}
+else if(k==='inc'){const a=parseFloat(v.amount);if(!(a>0))return bad('Enter a salary amount greater than zero.');if(!v.date)return bad('Choose the date received.');if(!v.source.trim())return bad('Enter a source label.');
+const o={amount:Math.round(a*100)/100,date:v.date,source:v.source.trim(),note:v.note.trim()};if(editI)Object.assign(S.income.find(x=>x.id===editI),o);else S.income.push({id:uid(),...o});save();toast('Salary saved');editI=null;render()}});
+load();render();
+</script></body></html>
